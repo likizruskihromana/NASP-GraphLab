@@ -1,0 +1,3 @@
+# Preserve bytes of the public Loghub dataset for SHA-256 verification.
+*.log -text
+*.pptx binary

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="bs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GraphLab — NASP</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark"><i></i><i></i><i></i></span><div><strong>GraphLab</strong><small>ETF Sarajevo · NASP</small></div></div>
+    <div class="nav-label">PRIPREMA</div>
+    <nav id="nav">
+      <button data-page="overview" class="active"><span>⌂</span> Pregled</button>
+      <button data-page="data"><span>▤</span> Podaci</button>
+      <button data-page="generate"><span>⊕</span> Sintetički scenariji</button>
+      <div class="nav-label">ANALIZA</div>
+      <button data-page="bipartite"><span>⟷</span> Bipartitni graf</button>
+      <button data-page="lab"><span>▸</span> Algoritamska laboratorija</button>
+      <button data-page="graph"><span>◇</span> Graf sličnosti</button>
+      <button data-page="groups"><span>⦿</span> Detekcija grupa</button>
+      <button data-page="bench"><span>▥</span> Eksperimenti</button>
+      <div class="nav-label">PREZENTACIJA</div>
+      <button data-page="architecture"><span>▧</span> Sigurnosna arhitektura</button>
+      <button data-page="demo"><span>▶</span> Vođena demonstracija</button>
+    </nav>
+    <div class="side-bottom"><span class="status-dot"></span> Lokalna sesija <small>Offline analiza · bez mrežnih provjera</small></div>
+  </aside>
+  <main>
+    <header><div class="crumb"><span>Radni prostor</span><span>/</span><b id="crumb">Pregled</b></div><div class="header-controls"><span id="dataset-name" class="dataset-name">Učitavanje...</span><label class="mask"><input type="checkbox" id="mask" checked> Pseudonimi</label><button id="fullscreen" class="secondary" title="Cijeli ekran">⛶</button></div></header>
+    <section id="content" aria-live="polite"></section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

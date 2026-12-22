@@ -1,0 +1,1771 @@
+{
+  "createdAt": "2026-12-16T06:24:49.549579+00:00",
+  "generator": {
+    "scenario": "random",
+    "ips": 36,
+    "accounts": 120,
+    "events": 900,
+    "groups": 3,
+    "groupSize": 5,
+    "overlap": 1,
+    "popularity": 0.1,
+    "background": 0.1,
+    "duration": 240,
+    "seed": 42
+  },
+  "config": {
+    "threshold": 0.4,
+    "minCommon": 2,
+    "k": 2,
+    "minGroup": 3,
+    "windowSeconds": 300
+  },
+  "runs": {
+    "current": {
+      "results": [
+        {
+          "case": "Odabrani prozor",
+          "ips": 36,
+          "accounts": 118,
+          "events": 900,
+          "method": "naive",
+          "median": 0.7126,
+          "minMs": 0.6908,
+          "maxMs": 0.7232,
+          "samples": [
+            0.6908,
+            0.7232,
+            0.7126
+          ],
+          "peakBytes": 4560,
+          "edges": 30,
+          "density": 0.047619047619047616,
+          "possible": 630,
+          "candidates": 630,
+          "verifications": 630,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "Odabrani prozor",
+          "ips": 36,
+          "accounts": 118,
+          "events": 900,
+          "method": "indexed",
+          "median": 0.6074,
+          "minMs": 0.6005,
+          "maxMs": 0.6187,
+          "samples": [
+            0.6187,
+            0.6074,
+            0.6005
+          ],
+          "peakBytes": 45624,
+          "edges": 30,
+          "density": 0.047619047619047616,
+          "possible": 630,
+          "candidates": 553,
+          "verifications": 0,
+          "postingUpdates": 1670,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.1731972341126111
+        },
+        {
+          "case": "Odabrani prozor",
+          "ips": 36,
+          "accounts": 118,
+          "events": 900,
+          "method": "prefix",
+          "median": 2.0821,
+          "minMs": 2.0013,
+          "maxMs": 2.5231,
+          "samples": [
+            2.5231,
+            2.0821,
+            2.0013
+          ],
+          "peakBytes": 30728,
+          "edges": 30,
+          "density": 0.047619047619047616,
+          "possible": 630,
+          "candidates": 268,
+          "verifications": 225,
+          "postingUpdates": 507,
+          "lengthRejected": 43,
+          "positionRejected": 195,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 0.3422506123625186
+        }
+      ],
+      "repeats": 3,
+      "quality": {
+        "thresholds": [
+          {
+            "tau": 0.2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.5,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 0.8
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 9,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 0.6
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 0.6
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ],
+        "cores": [
+          {
+            "k": 0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 1,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 3,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ]
+      },
+      "memoryNote": "Vrh Python alokacija (tracemalloc), odvojeno od mjerenja vremena; nije RSS procesa.",
+      "seed": 42,
+      "preparationMs": 0.7194,
+      "truncated": false,
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel"
+      },
+      "timeLimitNote": "Budžet se provjerava između poziva; već pokrenut algoritam završava prije prekida."
+    },
+    "scale": {
+      "results": [
+        {
+          "case": "50 IP",
+          "ips": 50,
+          "accounts": 93,
+          "events": 350,
+          "method": "naive",
+          "median": 0.9848,
+          "minMs": 0.9792,
+          "maxMs": 1.014,
+          "samples": [
+            0.9792,
+            0.9848,
+            1.014
+          ],
+          "peakBytes": 2376,
+          "edges": 0,
+          "density": 0.0,
+          "possible": 1225,
+          "candidates": 1225,
+          "verifications": 1225,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "50 IP",
+          "ips": 50,
+          "accounts": 93,
+          "events": 350,
+          "method": "indexed",
+          "median": 0.3286,
+          "minMs": 0.3156,
+          "maxMs": 0.3333,
+          "samples": [
+            0.3286,
+            0.3333,
+            0.3156
+          ],
+          "peakBytes": 41528,
+          "edges": 0,
+          "density": 0.0,
+          "possible": 1225,
+          "candidates": 497,
+          "verifications": 0,
+          "postingUpdates": 620,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 2.996956786366403
+        },
+        {
+          "case": "50 IP",
+          "ips": 50,
+          "accounts": 93,
+          "events": 350,
+          "method": "prefix",
+          "median": 0.4113,
+          "minMs": 0.4082,
+          "maxMs": 0.4239,
+          "samples": [
+            0.4239,
+            0.4113,
+            0.4082
+          ],
+          "peakBytes": 25024,
+          "edges": 0,
+          "density": 0.0,
+          "possible": 1225,
+          "candidates": 171,
+          "verifications": 153,
+          "postingUpdates": 178,
+          "lengthRejected": 18,
+          "positionRejected": 153,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 2.3943593484074883
+        },
+        {
+          "case": "150 IP",
+          "ips": 150,
+          "accounts": 150,
+          "events": 1050,
+          "method": "naive",
+          "median": 9.362,
+          "minMs": 9.22,
+          "maxMs": 9.8579,
+          "samples": [
+            9.22,
+            9.8579,
+            9.362
+          ],
+          "peakBytes": 4384,
+          "edges": 4,
+          "density": 0.0003579418344519016,
+          "possible": 11175,
+          "candidates": 11175,
+          "verifications": 11175,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "150 IP",
+          "ips": 150,
+          "accounts": 150,
+          "events": 1050,
+          "method": "indexed",
+          "median": 2.559,
+          "minMs": 2.4758,
+          "maxMs": 2.8028,
+          "samples": [
+            2.559,
+            2.8028,
+            2.4758
+          ],
+          "peakBytes": 290356,
+          "edges": 4,
+          "density": 0.0003579418344519016,
+          "possible": 11175,
+          "candidates": 4108,
+          "verifications": 0,
+          "postingUpdates": 4888,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 3.6584603360687766
+        },
+        {
+          "case": "150 IP",
+          "ips": 150,
+          "accounts": 150,
+          "events": 1050,
+          "method": "prefix",
+          "median": 2.9475,
+          "minMs": 2.8202,
+          "maxMs": 3.0013,
+          "samples": [
+            2.8202,
+            3.0013,
+            2.9475
+          ],
+          "peakBytes": 46704,
+          "edges": 4,
+          "density": 0.0003579418344519016,
+          "possible": 11175,
+          "candidates": 1236,
+          "verifications": 1181,
+          "postingUpdates": 1298,
+          "lengthRejected": 55,
+          "positionRejected": 1177,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 3.176251060220526
+        },
+        {
+          "case": "400 IP",
+          "ips": 400,
+          "accounts": 398,
+          "events": 2800,
+          "method": "naive",
+          "median": 80.1298,
+          "minMs": 71.354,
+          "maxMs": 99.8224,
+          "samples": [
+            80.1298,
+            99.8224,
+            71.354
+          ],
+          "peakBytes": 8608,
+          "edges": 7,
+          "density": 8.771929824561403e-05,
+          "possible": 79800,
+          "candidates": 79800,
+          "verifications": 79800,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "400 IP",
+          "ips": 400,
+          "accounts": 398,
+          "events": 2800,
+          "method": "indexed",
+          "median": 17.4962,
+          "minMs": 16.5263,
+          "maxMs": 20.1207,
+          "samples": [
+            20.1207,
+            17.4962,
+            16.5263
+          ],
+          "peakBytes": 3079696,
+          "edges": 7,
+          "density": 8.771929824561403e-05,
+          "possible": 79800,
+          "candidates": 25437,
+          "verifications": 0,
+          "postingUpdates": 27410,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 4.579840193870669
+        },
+        {
+          "case": "400 IP",
+          "ips": 400,
+          "accounts": 398,
+          "events": 2800,
+          "method": "prefix",
+          "median": 9.2106,
+          "minMs": 8.9156,
+          "maxMs": 9.5594,
+          "samples": [
+            9.2106,
+            8.9156,
+            9.5594
+          ],
+          "peakBytes": 145836,
+          "edges": 7,
+          "density": 8.771929824561403e-05,
+          "possible": 79800,
+          "candidates": 3594,
+          "verifications": 3422,
+          "postingUpdates": 3661,
+          "lengthRejected": 172,
+          "positionRejected": 3415,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 8.699737259244785
+        },
+        {
+          "case": "800 IP",
+          "ips": 800,
+          "accounts": 799,
+          "events": 5600,
+          "method": "naive",
+          "median": 315.4409,
+          "minMs": 308.7191,
+          "maxMs": 339.7893,
+          "samples": [
+            315.4409,
+            308.7191,
+            339.7893
+          ],
+          "peakBytes": 15544,
+          "edges": 14,
+          "density": 4.380475594493117e-05,
+          "possible": 319600,
+          "candidates": 319600,
+          "verifications": 319600,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "800 IP",
+          "ips": 800,
+          "accounts": 799,
+          "events": 5600,
+          "method": "indexed",
+          "median": 56.1664,
+          "minMs": 54.0188,
+          "maxMs": 61.081,
+          "samples": [
+            54.0188,
+            56.1664,
+            61.081
+          ],
+          "peakBytes": 12779576,
+          "edges": 14,
+          "density": 4.380475594493117e-05,
+          "possible": 319600,
+          "candidates": 96613,
+          "verifications": 0,
+          "postingUpdates": 100623,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 5.616185121353691
+        },
+        {
+          "case": "800 IP",
+          "ips": 800,
+          "accounts": 799,
+          "events": 5600,
+          "method": "prefix",
+          "median": 23.2428,
+          "minMs": 18.029,
+          "maxMs": 26.2074,
+          "samples": [
+            18.029,
+            26.2074,
+            23.2428
+          ],
+          "peakBytes": 299680,
+          "edges": 14,
+          "density": 4.380475594493117e-05,
+          "possible": 319600,
+          "candidates": 7376,
+          "verifications": 6964,
+          "postingUpdates": 7442,
+          "lengthRejected": 412,
+          "positionRejected": 6950,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 13.571553341249764
+        }
+      ],
+      "repeats": 3,
+      "quality": {
+        "thresholds": [
+          {
+            "tau": 0.2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.5,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 0.8
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 9,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 0.6
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 0.6
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ],
+        "cores": [
+          {
+            "k": 0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 1,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 3,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ]
+      },
+      "memoryNote": "Vrh Python alokacija (tracemalloc), odvojeno od mjerenja vremena; nije RSS procesa.",
+      "seed": 42,
+      "preparationMs": 1.1379,
+      "truncated": false,
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel"
+      },
+      "timeLimitNote": "Budžet se provjerava između poziva; već pokrenut algoritam završava prije prekida."
+    },
+    "popularity": {
+      "results": [
+        {
+          "case": "Popularnost 0.05",
+          "ips": 250,
+          "accounts": 250,
+          "events": 1750,
+          "method": "naive",
+          "median": 31.9035,
+          "minMs": 27.8501,
+          "maxMs": 32.1899,
+          "samples": [
+            27.8501,
+            31.9035,
+            32.1899
+          ],
+          "peakBytes": 5856,
+          "edges": 2,
+          "density": 6.42570281124498e-05,
+          "possible": 31125,
+          "candidates": 31125,
+          "verifications": 31125,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "Popularnost 0.05",
+          "ips": 250,
+          "accounts": 250,
+          "events": 1750,
+          "method": "indexed",
+          "median": 4.3956,
+          "minMs": 4.1666,
+          "maxMs": 6.155,
+          "samples": [
+            4.1666,
+            4.3956,
+            6.155
+          ],
+          "peakBytes": 677616,
+          "edges": 2,
+          "density": 6.42570281124498e-05,
+          "possible": 31125,
+          "candidates": 6719,
+          "verifications": 0,
+          "postingUpdates": 7442,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 7.258053508053508
+        },
+        {
+          "case": "Popularnost 0.05",
+          "ips": 250,
+          "accounts": 250,
+          "events": 1750,
+          "method": "prefix",
+          "median": 10.3489,
+          "minMs": 8.0486,
+          "maxMs": 10.3917,
+          "samples": [
+            10.3917,
+            10.3489,
+            8.0486
+          ],
+          "peakBytes": 82400,
+          "edges": 2,
+          "density": 6.42570281124498e-05,
+          "possible": 31125,
+          "candidates": 2290,
+          "verifications": 2127,
+          "postingUpdates": 2363,
+          "lengthRejected": 163,
+          "positionRejected": 2125,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 3.0827914077824694
+        },
+        {
+          "case": "Popularnost 0.30",
+          "ips": 250,
+          "accounts": 249,
+          "events": 1750,
+          "method": "naive",
+          "median": 40.3888,
+          "minMs": 29.6177,
+          "maxMs": 48.9457,
+          "samples": [
+            29.6177,
+            40.3888,
+            48.9457
+          ],
+          "peakBytes": 8280,
+          "edges": 35,
+          "density": 0.0011244979919678715,
+          "possible": 31125,
+          "candidates": 31125,
+          "verifications": 31125,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "Popularnost 0.30",
+          "ips": 250,
+          "accounts": 249,
+          "events": 1750,
+          "method": "indexed",
+          "median": 15.2822,
+          "minMs": 15.1621,
+          "maxMs": 17.8185,
+          "samples": [
+            15.1621,
+            17.8185,
+            15.2822
+          ],
+          "peakBytes": 3052296,
+          "edges": 35,
+          "density": 0.0011244979919678715,
+          "possible": 31125,
+          "candidates": 24073,
+          "verifications": 0,
+          "postingUpdates": 26255,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 2.6428655560063343
+        },
+        {
+          "case": "Popularnost 0.30",
+          "ips": 250,
+          "accounts": 249,
+          "events": 1750,
+          "method": "prefix",
+          "median": 4.5663,
+          "minMs": 3.8454,
+          "maxMs": 6.9528,
+          "samples": [
+            3.8454,
+            6.9528,
+            4.5663
+          ],
+          "peakBytes": 81568,
+          "edges": 35,
+          "density": 0.0011244979919678715,
+          "possible": 31125,
+          "candidates": 1726,
+          "verifications": 1679,
+          "postingUpdates": 1764,
+          "lengthRejected": 47,
+          "positionRejected": 1644,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 8.844972954032807
+        },
+        {
+          "case": "Popularnost 0.60",
+          "ips": 250,
+          "accounts": 228,
+          "events": 1750,
+          "method": "naive",
+          "median": 35.5763,
+          "minMs": 26.8777,
+          "maxMs": 42.7286,
+          "samples": [
+            42.7286,
+            26.8777,
+            35.5763
+          ],
+          "peakBytes": 32576,
+          "edges": 179,
+          "density": 0.005751004016064257,
+          "possible": 31125,
+          "candidates": 31125,
+          "verifications": 31125,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "Popularnost 0.60",
+          "ips": 250,
+          "accounts": 228,
+          "events": 1750,
+          "method": "indexed",
+          "median": 22.178,
+          "minMs": 17.6093,
+          "maxMs": 24.682,
+          "samples": [
+            22.178,
+            24.682,
+            17.6093
+          ],
+          "peakBytes": 3047296,
+          "edges": 179,
+          "density": 0.005751004016064257,
+          "possible": 31125,
+          "candidates": 30159,
+          "verifications": 0,
+          "postingUpdates": 31114,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.604125710163225
+        },
+        {
+          "case": "Popularnost 0.60",
+          "ips": 250,
+          "accounts": 228,
+          "events": 1750,
+          "method": "prefix",
+          "median": 6.0911,
+          "minMs": 5.1859,
+          "maxMs": 6.429,
+          "samples": [
+            6.0911,
+            6.429,
+            5.1859
+          ],
+          "peakBytes": 98408,
+          "edges": 179,
+          "density": 0.005751004016064257,
+          "possible": 31125,
+          "candidates": 2662,
+          "verifications": 2623,
+          "postingUpdates": 2686,
+          "lengthRejected": 39,
+          "positionRejected": 2444,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 5.840702007847516
+        },
+        {
+          "case": "Popularnost 0.90",
+          "ips": 250,
+          "accounts": 139,
+          "events": 1750,
+          "method": "naive",
+          "median": 24.7212,
+          "minMs": 23.6245,
+          "maxMs": 38.7155,
+          "samples": [
+            38.7155,
+            23.6245,
+            24.7212
+          ],
+          "peakBytes": 10936,
+          "edges": 72,
+          "density": 0.0023132530120481927,
+          "possible": 31125,
+          "candidates": 31125,
+          "verifications": 31125,
+          "postingUpdates": 0,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.0
+        },
+        {
+          "case": "Popularnost 0.90",
+          "ips": 250,
+          "accounts": 139,
+          "events": 1750,
+          "method": "indexed",
+          "median": 19.2205,
+          "minMs": 18.3448,
+          "maxMs": 22.5603,
+          "samples": [
+            22.5603,
+            18.3448,
+            19.2205
+          ],
+          "peakBytes": 3035240,
+          "edges": 72,
+          "density": 0.0023132530120481927,
+          "possible": 31125,
+          "candidates": 30876,
+          "verifications": 0,
+          "postingUpdates": 30985,
+          "lengthRejected": 0,
+          "positionRejected": 0,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.2861892250461746
+        },
+        {
+          "case": "Popularnost 0.90",
+          "ips": 250,
+          "accounts": 139,
+          "events": 1750,
+          "method": "prefix",
+          "median": 21.8887,
+          "minMs": 20.3258,
+          "maxMs": 24.568,
+          "samples": [
+            21.8887,
+            20.3258,
+            24.568
+          ],
+          "peakBytes": 64136,
+          "edges": 72,
+          "density": 0.0023132530120481927,
+          "possible": 31125,
+          "candidates": 19776,
+          "verifications": 19774,
+          "postingUpdates": 19802,
+          "lengthRejected": 2,
+          "positionRejected": 19702,
+          "equivalent": true,
+          "threshold": 0.4,
+          "minCommon": 2,
+          "seed": 42,
+          "repeats": 3,
+          "positional": true,
+          "speedup": 1.129404669989538
+        }
+      ],
+      "repeats": 3,
+      "quality": {
+        "thresholds": [
+          {
+            "tau": 0.2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.5,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 0.8
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 9,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 0.6
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 0.6
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 0.8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "tau": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "tn": 21,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "fpr": 0.0,
+            "matches": [],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ],
+        "cores": [
+          {
+            "k": 0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 1,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 2,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 3,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          },
+          {
+            "k": 4,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "matches": [
+              {
+                "i": 0,
+                "j": 0,
+                "similarity": 1.0
+              },
+              {
+                "i": 1,
+                "j": 1,
+                "similarity": 1.0
+              },
+              {
+                "i": 2,
+                "j": 2,
+                "similarity": 1.0
+              }
+            ],
+            "matchingMethod": "Greedy jednoznačno uparivanje po Jaccardu; aktivne IP adrese"
+          }
+        ]
+      },
+      "memoryNote": "Vrh Python alokacija (tracemalloc), odvojeno od mjerenja vremena; nije RSS procesa.",
+      "seed": 42,
+      "preparationMs": 0.8889,
+      "truncated": false,
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel"
+      },
+      "timeLimitNote": "Budžet se provjerava između poziva; već pokrenut algoritam završava prije prekida."
+    }
+  }
+}
