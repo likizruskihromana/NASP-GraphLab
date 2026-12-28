@@ -1,3 +1,4 @@
+import Phase from "./Phase.jsx";
 import Study from "./Study.jsx";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -44,6 +45,7 @@ const nav = [
   [
     "PREZENTACIJA",
     [
+      ["phase", "Druga faza", "▶"],
       ["study", "Odbrana i rezultati", "▣"],
       ["architecture", "Sigurnosna arhitektura", "▥"],
       ["demo", "Vođena demonstracija", "▷"],
@@ -307,6 +309,7 @@ function App() {
     perform,
   };
   const pages = {
+    phase: Phase,
     study: Study,
     overview: Overview,
     data: DataPage,

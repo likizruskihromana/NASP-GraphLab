@@ -25,7 +25,7 @@ function Picker({ label, value, set, values }) {
     </label>
   );
 }
-function Bars({ rows, max }) {
+export function Bars({ rows, max }) {
   return (
     <div className="study-bars">
       {rows.map(([label, value, text]) => (

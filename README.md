@@ -3,6 +3,12 @@
 **Otkrivanje koordinisanih pokušaja prijavljivanja pomoću grafova** — NASP, Elektrotehnički fakultet Univerziteta u Sarajevu.
 
 
+## Druga faza
+
+Pokrenite **GraphLab.cmd** nakon instalacije i odaberite **Druga faza**. Na 11. slajdu promijenite metodu i prag za izolovani primjer sa četiri adrese. Aktivni skup u laboratoriji ostaje nepromijenjen.
+
+[Prezentacija u PDF-u](presentations/Druga-faza.pdf) · [Bilješke za izlaganje](docs/DRUGA-FAZA.md)
+
 ## Odbrana i rezultati
 
 Nakon instalacije dvoklik na **GraphLab.cmd** pokreće lokalni server na slobodnom portu i otvara preglednik. Za gašenje pritisnite Ctrl+C u terminalu. Za stalnu adresu i čuvanje postavki između sesija koristite start.ps1.

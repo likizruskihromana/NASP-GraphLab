@@ -159,3 +159,20 @@
     font-size: 42px;
   }
 }
+.phase-paper {
+  display: none;
+}
+.phase .study-pair > * {
+  min-width: 0;
+}
+.phase-live {
+  overflow: hidden;
+}
+@media print {
+  .phase-live {
+    display: none;
+  }
+  .phase-paper {
+    display: block;
+  }
+}
