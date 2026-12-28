@@ -41,52 +41,78 @@ export function Bars({ rows, max }) {
     </div>
   );
 }
-function Network() {
-  const points = [
-    [60, 60],
-    [60, 160],
-    [60, 260],
-    [360, 40],
-    [360, 120],
-    [360, 200],
-    [360, 280],
-  ];
+export function Network({ simple = false }) {
+  const ips = simple ? ["A", "B", "C", "D"] : ["A", "B", "C"];
+  const accounts = simple ? ["u1", "u2", "u3", "u9"] : ["a", "b", "c", "d"];
+  const links = simple
+    ? [[0, 1, 2], [0, 1, 2], [0, 1], [3]]
+    : [
+        [0, 1, 2],
+        [0, 1, 3],
+        [0, 1],
+      ];
+  const y = (i, n) => 62 + (i * 282) / (n - 1);
   return (
     <svg
-      viewBox="0 0 430 320"
+      viewBox="0 0 450 405"
       role="img"
-      aria-label="A cilja a, b i c. B cilja a, b i d. C cilja a i b."
+      aria-label={links
+        .map(
+          (js, i) => ips[i] + " cilja " + js.map((j) => accounts[j]).join(", "),
+        )
+        .join(". ")}
     >
-      {[
-        [3, 4, 5],
-        [3, 4, 6],
-        [3, 4],
-      ].flatMap((links, i) =>
-        links.map((j) => (
-          <line
-            key={i + ":" + j}
-            x1="60"
-            y1={points[i][1]}
-            x2="360"
-            y2={points[j][1]}
-            stroke={j < 5 ? "#53e2c3" : "#7186a0"}
+      {links.map((js, i) =>
+        js.map((j) => (
+          <path
+            key={i + "-" + j}
+            d={
+              "M57 " +
+              y(i, ips.length) +
+              " C220 " +
+              y(i, ips.length) +
+              " 230 " +
+              y(j, 4) +
+              " 393 " +
+              y(j, 4)
+            }
+            fill="none"
+            stroke={j < 2 ? "#65e7d8" : "#97a9ff"}
+            strokeOpacity={j < 2 ? 0.87 : 0.5}
             strokeWidth="3"
           />
         )),
       )}
-      {points.map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r="25" fill={i < 3 ? "#90baff" : "#65e4cb"} />
+      {[ips, accounts].map((group, k) => (
+        <g key={k} transform={"translate(" + (k ? 393 : 57) + " 0)"}>
           <text
-            x={x}
-            y={y + 7}
+            y="13"
+            fontSize="13"
+            fill="#c9d6ef"
+            letterSpacing="2"
             textAnchor="middle"
-            fill="#071829"
-            fontSize="21"
-            fontWeight="bold"
           >
-            {"ABCabcd"[i]}
+            {k ? "RAČUNI" : "IP ADRESE"}
           </text>
+          {group.map((label, i) => (
+            <g key={i} transform={"translate(0 " + y(i, group.length) + ")"}>
+              <circle
+                r="31"
+                fill={k ? "#55e4cc" : "#9eafff"}
+                fillOpacity=".12"
+              />
+              <circle r="23" fill={k ? "#72efd4" : "#acbbff"} />
+              <text
+                y="7"
+                textAnchor="middle"
+                fontSize="20"
+                fontWeight="700"
+                fill="#081529"
+              >
+                {label}
+              </text>
+            </g>
+          ))}
         </g>
       ))}
     </svg>
@@ -130,11 +156,8 @@ export default function Study() {
         <div>
           <h2>Tri adrese, dvije zajedničke mete</h2>
           <p>
-            U istom prozoru A i B imaju po tri pokušaja, a C dva. Uz prag od pet
-            pokušaja po adresi nema upozorenja.
-          </p>
-          <p>
-            Veze prema računima a i b otkrivaju obrazac koji brojanje propušta.
+            A i B imaju po tri pokušaja, a C dva. Nijedna adresa ne prelazi prag
+            od pet pokušaja. Sve tri ciljaju račune a i b.
           </p>
         </div>
         <Network />
@@ -493,7 +516,7 @@ export default function Study() {
     ],
   ];
   return (
-    <div className="study">
+    <div className="study defense">
       <div className="study-nav">
         <button disabled={!index} onClick={() => setIndex(index - 1)}>
           ← Nazad
@@ -520,7 +543,7 @@ export default function Study() {
       {slides.map(([title, body], i) => (
         <article className={index === i ? "current" : ""} key={i}>
           <small>
-            ETF SARAJEVO　 /　 NASP　 /　 ZAVRŠNA ODBRANA　 {i + 1}　 /　{" "}
+            ETF SARAJEVO　 /　 NASP　 /　 TREĆA FAZA　 {i + 1}　 /　{" "}
             {slides.length}
           </small>
           <h1>{title}</h1>

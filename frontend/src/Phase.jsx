@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api, defaults, Graph, graphSubset } from "./components.jsx";
 import study from "./study.json";
-import { Bars } from "./Study.jsx";
+import { Bars, Network } from "./Study.jsx";
 
 function Table({ heads, rows }) {
   return (
@@ -193,17 +193,16 @@ export default function Phase() {
   const slides = [
     [
       "Od zapisa prijave do sumnjive grupe",
-      <>
-        <h2>Otkrivanje koordinisanih pokušaja prijavljivanja pomoću grafova</h2>
-        <p>
-          U aplikaciji GraphLab već možemo učitati zapise, povezati IP adrese
-          koje ciljaju iste račune i izdvojiti grupe pomoću BFS-a.
-        </p>
-        <p>
-          Na jednom primjeru pratimo četiri adrese kroz cijeli postupak i
-          upoređujemo dvije metode izgradnje grafa.
-        </p>
-      </>,
+      <div className="study-pair">
+        <div>
+          <h2>Četiri IP adrese, devet pokušaja</h2>
+          <p>
+            Tri adrese ciljaju iste račune. Četvrta ostaje po strani. Kako iz
+            zapisa prijave izdvojiti tu grupu uz što manje poređenja?
+          </p>
+        </div>
+        <Network simple />
+      </div>,
     ],
     [
       "Kako GraphLab obrađuje prijave?",

@@ -1,3 +1,4 @@
+import sys
 import socket
 import threading
 import webbrowser
@@ -16,8 +17,9 @@ def main():
         def open_app():
             if server.started:
                 url = f"http://127.0.0.1:{port}"
-                print(url)
-                webbrowser.open(url)
+                print(url, flush=True)
+                if "--no-browser" not in sys.argv:
+                    webbrowser.open(url)
             elif not server.should_exit:
                 threading.Timer(0.15, open_app).start()
 

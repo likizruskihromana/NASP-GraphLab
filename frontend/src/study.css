@@ -176,3 +176,174 @@
     display: block;
   }
 }
+.study {
+  --accent: #78efd1;
+  --beam: #196864;
+  --tint: #103248;
+}
+.study.defense {
+  --accent: #c4b8ff;
+  --beam: #564d9b;
+  --tint: #262551;
+}
+.study article {
+  font-family: "Segoe UI", Arial, sans-serif;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 104% 0%, var(--tint), transparent 64%), #091426;
+}
+.study article > small:first-child {
+  display: block;
+  font:
+    600 13px/1.4 "Segoe UI",
+    sans-serif;
+  color: var(--accent);
+  letter-spacing: 2px;
+  border-bottom: 1px solid #ffffff29;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.study article > small:last-child,
+.study article > small:not(:first-child) {
+  font:
+    15px/1.48 "Segoe UI",
+    sans-serif;
+  color: #aac2dc;
+}
+.study h1 {
+  font-weight: 700;
+  color: #f4f8ff;
+  letter-spacing: -0.035em;
+}
+.study h2 {
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.study article:first-of-type {
+  background:
+    radial-gradient(ellipse at 94% 47%, var(--beam), transparent 51%),
+    linear-gradient(125deg, #061020, #101f3b);
+}
+.study table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.study table th {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.study table :is(td, th) {
+  border: none;
+  border-bottom: 1px solid #ffffff24;
+  padding: 13px 11px;
+  text-align: left;
+}
+.study table tr:nth-child(even) {
+  background: #94b6f009;
+}
+.study table td:first-child {
+  font-weight: 650;
+}
+.study table td:last-child {
+  color: var(--accent);
+}
+.study .study-bars i {
+  background: linear-gradient(100deg, #607cfc, var(--accent));
+}
+.study .study-bars > div {
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  .study article {
+    padding: 44px 66px 42px;
+  }
+  .study article > small:first-child {
+    font-size: 14px;
+  }
+  .study article h1 {
+    font-size: 44px;
+    margin: 26px 0 32px;
+    max-width: 1050px;
+  }
+  .study article:first-of-type h1 {
+    font-size: 54px;
+    max-width: 1080px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .study article:first-of-type .study-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+  }
+  .study article:first-of-type svg {
+    max-height: 356px;
+  }
+  .study article:first-of-type h2 {
+    font-size: 31px;
+  }
+  .study article:first-of-type p {
+    font-size: 23px;
+    line-height: 1.55;
+  }
+  .study article p {
+    font-size: 22px;
+    line-height: 1.45;
+    max-width: 86ch;
+  }
+  .study article h2 {
+    font-size: 27px;
+    margin: 22px 0 10px;
+  }
+  .study table :is(td, th),
+  .study .study-bars > div {
+    font-size: 18px;
+  }
+  .study .study-bars {
+    margin: 28px 0;
+  }
+  .study article:not(:first-of-type) > small:last-child {
+    display: block;
+    border-left: 3px solid var(--accent);
+    padding-left: 17px;
+    margin-top: 24px;
+    font-size: 17px;
+  }
+  .study .study-table {
+    max-height: none;
+    overflow: visible;
+  }
+  .study article:after {
+    content: "GraphLab     /     Elektrotehnički fakultet Univerziteta u Sarajevu";
+    position: absolute;
+    bottom: 18px;
+    right: 66px;
+    color: #90aaca;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}
+@media print {
+  .defense article:is(:nth-of-type(9), :nth-of-type(12)) :is(td, th) {
+    padding: 8px 10px;
+    font-size: 17px;
+  }
+  .defense
+    article:is(:nth-of-type(9), :nth-of-type(12))
+    :is(p, small:last-child) {
+    font-size: 17px;
+    margin: 12px 0;
+  }
+  .defense article:nth-of-type(9) .study-bars > div {
+    margin: 13px 0;
+  }
+  .defense article:nth-of-type(9) .study-bars {
+    margin: 14px 0;
+  }
+  .study article:after {
+    bottom: 11px;
+  }
+}

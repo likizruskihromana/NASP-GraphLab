@@ -3,9 +3,26 @@
 **Otkrivanje koordinisanih pokušaja prijavljivanja pomoću grafova** — NASP, Elektrotehnički fakultet Univerziteta u Sarajevu.
 
 
+## [⬇ Preuzmi GraphLab za Windows 64-bit (ZIP)](https://github.com/likizruskihromana/NASP-GraphLab/raw/refs/heads/main/downloads/GraphLab-Windows-x64.zip)
+
+Raspakuj ZIP i dvoklikni **GraphLab.exe**. Aplikacija se otvara u pregledniku na lokalnoj adresi. Python i Node.js ne moraš instalirati. Za završetak rada pritisni Ctrl+C u prozoru servera. Izvršna datoteka nije digitalno potpisana pa Windows može prikazati upozorenje.
+
+<details><summary>SHA-256 paketa za provjeru preuzimanja</summary>
+
+`1bbe141c123638d4f80d660638b8ba02b1e526d13070187e6f9dc6693b173ba7`
+
+</details>
+
+## Prezentacije
+
+- [Prva faza · Literatura](presentations/Otkrivanje-koordinisanih-pokusaja-prijavljivanja-pomocu-grafova-literatura.pptx)
+- [Prva faza · Plan rada](presentations/Otkrivanje-koordinisanih-pokusaja-prijavljivanja-pomocu-grafova.pptx)
+- [Druga faza · Implementacija i prvo poređenje](presentations/Druga-faza.pdf)
+- [Treća faza · Rezultati i završna odbrana](presentations/Treca-faza.pdf)
+
 ## Druga faza
 
-Pokrenite **GraphLab.cmd** nakon instalacije i odaberite **Druga faza**. Na 11. slajdu promijenite metodu i prag za izolovani primjer sa četiri adrese. Aktivni skup u laboratoriji ostaje nepromijenjen.
+Pokrenite **GraphLab.exe** iz paketa ili **GraphLab.cmd** nakon instalacije iz izvornog koda i odaberite **Druga faza**. Na 11. slajdu promijenite metodu i prag za izolovani primjer sa četiri adrese. Aktivni skup u laboratoriji ostaje nepromijenjen.
 
 [Prezentacija u PDF-u](presentations/Druga-faza.pdf) · [Bilješke za izlaganje](docs/DRUGA-FAZA.md)
 
@@ -15,11 +32,11 @@ Nakon instalacije dvoklik na **GraphLab.cmd** pokreće lokalni server na slobodn
 
 U meniju **Odbrana i rezultati** prođite 14 slajdova završne prezentacije. Na slajdu 7 vratite Greedy Peeling na početak, uklonite dva čvora i uključite težine. Na slajdu 8 promijenite prag sa 0,50 na 0,80. Na slajdu 9 mijenjajte popularnost, a na slajdu 12 trajanje prozora i prag. Dugme za štampu izvozi sve slajdove s odabranim vrijednostima. Demonstracije koriste lokalni Python server i nezavisan primjer. Grafikoni poređenja koriste sačuvana mjerenja.
 
-[Rezultati i ponavljanje eksperimenata](docs/EXPERIMENTS.md) · [Algoritmi i literatura](docs/ALGORITHMS.md) · [Slajdovi za odbranu](presentations/GraphLab.pdf)
+[Rezultati i ponavljanje eksperimenata](docs/EXPERIMENTS.md) · [Algoritmi i literatura](docs/ALGORITHMS.md) · [Slajdovi za odbranu](presentations/Treca-faza.pdf)
 
 ## Repozitorij i prvi start nakon kloniranja
 
-Glavna verzija je ova Python/FastAPI/React aplikacija. U `legacy-js/` je sačuvana prethodna JavaScript verzija (referenca za migraciju); u `presentations/` su dvije NASP prezentacije, a u `docs/` literatura, tehničke bilješke, specifikacija i sažetak napretka.
+Glavna verzija je ova Python/FastAPI/React aplikacija. U `legacy-js/` je sačuvana prethodna JavaScript verzija (referenca za migraciju); u `presentations/` su četiri NASP prezentacije, a u `docs/` literatura, tehničke bilješke, specifikacija i sažetak napretka.
 
 Na svježem klonu na Windowsu (Python 3.12+ i Node.js 22), prvo pokrenuti:
 
@@ -28,7 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Virtualno okruženje, `node_modules`, build, arhive i lokalni cache nisu verzionirani. Dataset iz Loghub-a ima vlastitu licencu i atribuciju u `data/raw/LICENSE-Loghub.txt` i `legacy-js/data/raw/LICENSE-Loghub.txt`; referenca: J. Zhu et al., *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics*, ISSRE, 2023. Izvor: https://github.com/logpai/loghub. Podaci su za akademsku analizu; aplikacija ne izvodi mrežne napade.
+Virtualno okruženje, `node_modules`, build, ostale arhive i lokalni cache nisu verzionirani. Dataset iz Loghub-a ima vlastitu licencu i atribuciju u `data/raw/LICENSE-Loghub.txt` i `legacy-js/data/raw/LICENSE-Loghub.txt`; referenca: J. Zhu et al., *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics*, ISSRE, 2023. Izvor: https://github.com/logpai/loghub. Podaci su za akademsku analizu; aplikacija ne izvodi mrežne napade.
 ## Pokretanje stalne verzije (Windows)
 
 Iz foldera `NASP-GraphLab python`:
