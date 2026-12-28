@@ -13,7 +13,7 @@ Pokrenite **GraphLab.cmd** nakon instalacije i odaberite **Druga faza**. Na 11. 
 
 Nakon instalacije dvoklik na **GraphLab.cmd** pokreće lokalni server na slobodnom portu i otvara preglednik. Za gašenje pritisnite Ctrl+C u terminalu. Za stalnu adresu i čuvanje postavki između sesija koristite start.ps1.
 
-U meniju **Odbrana i rezultati** prođite šest slajdova. Na trećem promijenite popularnost računa, a na četvrtom trajanje prozora i prag. Dugme za štampu izvozi sve slajdove s odabranim vrijednostima. Prikazana su sačuvana mjerenja, nezavisno od skupa učitanog u laboratoriju.
+U meniju **Odbrana i rezultati** prođite 14 slajdova završne prezentacije. Na slajdu 7 vratite Greedy Peeling na početak, uklonite dva čvora i uključite težine. Na slajdu 8 promijenite prag sa 0,50 na 0,80. Na slajdu 9 mijenjajte popularnost, a na slajdu 12 trajanje prozora i prag. Dugme za štampu izvozi sve slajdove s odabranim vrijednostima. Demonstracije koriste lokalni Python server i nezavisan primjer. Grafikoni poređenja koriste sačuvana mjerenja.
 
 [Rezultati i ponavljanje eksperimenata](docs/EXPERIMENTS.md) · [Algoritmi i literatura](docs/ALGORITHMS.md) · [Slajdovi za odbranu](presentations/GraphLab.pdf)
 

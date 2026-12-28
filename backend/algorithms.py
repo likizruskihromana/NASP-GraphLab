@@ -443,7 +443,7 @@ def greedy_peeling(sets, trace=False, weighted=False):
     for ip, us in sets.items():
         a = "ip:" + ip
         adj[a]
-        for u in us:
+        for u in sorted(us):
             b = "user:" + u
             w = 1 / log(freq[u] + 5) if weighted else 1
             adj[a][b] = w
@@ -477,13 +477,20 @@ def greedy_peeling(sets, trace=False, weighted=False):
         t.emit(
             "PEEL",
             [v],
-            dict(removed=v, score=score, best=best, remaining=len(remaining)),
+            dict(
+                removed=v,
+                contribution=d,
+                score=score,
+                best=best,
+                remaining=len(remaining),
+            ),
             "Uklanja se čvor najmanjeg težinskog doprinosa.",
             removed=removed,
         )
     return dict(
         best=best,
         bestSet=best_set,
+        bestStep=len(adj) - len(best_set),
         scores=scores,
         vertices=list(adj),
         edges=edges,
@@ -497,6 +504,7 @@ def similar_bicliques(sets, threshold=0.5, min_left=2, min_right=2, trace=False)
     examined = 0
     results = []
     p = threshold_percent(threshold)
+    rejected = dict(targets=0, similarity=0, contained=0)
     if len(ids) > 12:
         return dict(limited=True, results=[], steps=[], examined=0)
     for size in range(len(ids), min_left - 1, -1):
@@ -504,16 +512,19 @@ def similar_bicliques(sets, threshold=0.5, min_left=2, min_right=2, trace=False)
             examined += 1
             right = set.intersection(*(sets[v] for v in left))
             if len(right) < min_right:
+                rejected["targets"] += 1
                 continue
             if any(
                 100 * (j := jaccard(sets[a], sets[b]))["common"] < p * j["union"]
                 for a, b in combinations(left, 2)
             ):
+                rejected["similarity"] += 1
                 continue
             if any(
                 set(left).issubset(r["left"]) and right.issubset(r["right"])
                 for r in results
             ):
+                rejected["contained"] += 1
                 continue
             result = dict(left=list(left), right=sorted(right))
             results.append(result)
@@ -523,7 +534,13 @@ def similar_bicliques(sets, threshold=0.5, min_left=2, min_right=2, trace=False)
                 dict(**result, edges=len(left) * len(right), threshold=threshold),
                 "Potpun bipartitni podgraf uz sličnost lijevih čvorova.",
             )
-    return dict(limited=False, results=results, steps=t.steps, examined=examined)
+    return dict(
+        limited=False,
+        results=results,
+        steps=t.steps,
+        examined=examined,
+        rejected=rejected,
+    )
 
 
 def group_metrics(groups, truth, ids):

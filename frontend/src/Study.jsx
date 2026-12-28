@@ -1,10 +1,11 @@
+import Advanced from "./Advanced.jsx";
 import React, { useState } from "react";
 import study from "./study.json";
 import "./study.css";
 
 const pct = (x, n) =>
   n ? ((100 * x) / n).toFixed(1).replace(".", ",") + " %" : "—";
-const fmt = (x) => x.toLocaleString("bs-BA", { maximumFractionDigits: 2 });
+const fmt = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 const names = {
   naive: "Svi parovi",
   indexed: "Obrnuti indeks",
@@ -170,6 +171,106 @@ export default function Study() {
         </small>
       </>,
     ],
+
+    [
+      "Tri načina da pronađemo iste grane",
+      <>
+        <h2>V1 provjerava svaki par</h2>
+        <p>
+          Za 500 adresa provjeravamo 124.750 parova. Ova metoda služi za
+          provjeru tačnosti optimizacija.
+        </p>
+        <h2>V2 broji zajedničke račune</h2>
+        <p>
+          Obrnuti indeks za svaki račun čuva listu adresa. Račun koji cilja d
+          adresa stvara d(d − 1)/2 ažuriranja brojača.
+        </p>
+        <h2>V3 prvo provjerava rijetke račune</h2>
+        <p>
+          Skupove sortiramo po učestalosti računa. Preskačemo parove bez
+          zajedničkog elementa u prefiksima i prekidamo provjeru čim preostali
+          elementi ne mogu dati dovoljan presjek.
+        </p>
+      </>,
+    ],
+    [
+      "Kada je prefiks dovoljan?",
+      <>
+        <h2>Pet računa i prag 0,60</h2>
+        <p>
+          Unija ima barem pet elemenata. Za prolaz su potrebna najmanje tri
+          zajednička računa. Ako preskočimo prva tri elementa skupa, ostaju samo
+          dva.
+        </p>
+        <p>
+          Uz isti redoslijed računa u svim skupovima, prvi zajednički račun mora
+          se pojaviti u oba odgovarajuća prefiksa. Za skup veličine s koristimo
+          dužinu s − ⌈τs⌉ + 1.
+        </p>
+        <small>
+          Prefiks određuje kandidate. Prije dodavanja grane provjeravamo tačnu
+          sličnost i minimalni broj zajedničkih računa.
+        </small>
+      </>,
+    ],
+    [
+      "BFS i Union-Find pronalaze iste komponente",
+      <>
+        <h2>Šta ako se na trougao A, B, C veže još jedna adresa D?</h2>
+        <p>
+          Ako je D povezana samo s C, BFS će doći do nje preko C. Union-Find
+          spaja skupove duž svake grane i dobija istu četvorku.
+        </p>
+        <p>
+          Za 2-core uklanjamo D jer ima samo jednog susjeda. A, B i C zadržavaju
+          po dva susjeda i ostaju u grupi.
+        </p>
+        <small>
+          BFS i k-core imaju jezgro O(V + E). Union-Find uz kompresiju putanje i
+          spajanje po veličini troši amortizirano O((V + E) α(V)).
+        </small>
+      </>,
+    ],
+    [
+      "Dva pogleda na isti bipartitni graf",
+      <>
+        <h2>Scenarij „Jedna grupa“</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Adresa</th>
+              <th>Računi</th>
+              <th>Broj veza</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["A", "u1, u2, u3", 3],
+              ["B", "u1, u2, u3", 3],
+              ["C", "u1, u2", 2],
+              ["D", "u9", 1],
+            ].map((row) => (
+              <tr key={row[0]}>
+                {row.map((v) => (
+                  <td key={v}>{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Greedy Peeling traži dio grafa s mnogo veza po čvoru. Similar
+          Bicliques traži grupe u kojima svaka adresa cilja sve odabrane račune.
+        </p>
+        <small>
+          Za ove demonstracije koristimo vlastite pojednostavljene
+          implementacije inspirisane radovima FRAUDAR i Identifying
+          Similar-Bicliques in Bipartite Graphs.
+        </small>
+      </>,
+    ],
+    ["Greedy Peeling uklanja slabo povezane čvorove", <Advanced peel />],
+    ["Similar Bicliques izdvaja zajedničke mete", <Advanced />],
     [
       "Koliko košta izgradnja grafa?",
       <>
@@ -221,6 +322,62 @@ export default function Study() {
         <small>
           Medijane pet skupova. Vrijeme po skupu je medijana tri ponavljanja.
           Memorija se mjeri zasebno.
+        </small>
+      </>,
+    ],
+
+    [
+      "Popularan račun mijenja izbor algoritma",
+      <>
+        <small>
+          500 adresa · 5.000 događaja · prag 0,40 · medijane pet skupova
+        </small>
+        <table>
+          <thead>
+            <tr>
+              <th>Popularnost</th>
+              <th>Metoda</th>
+              <th>Kandidati</th>
+              <th>Vrijeme</th>
+            </tr>
+          </thead>
+          <tbody>
+            {study.performance
+              .filter((r) => r.n === 500 && r.method !== "naive")
+              .map((r) => (
+                <tr key={r.pop + r.method}>
+                  <td>{r.pop * 100} %</td>
+                  <td>{names[r.method]}</td>
+                  <td>{fmt(r.candidates)}</td>
+                  <td>{fmt(r.median)} ms</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+        <p>
+          Pri 5 % obrnuti indeks je brži iako ima više kandidata. Pri 60 %
+          gotovo svi parovi dijele račun. Prefiksni filter tada preskače većinu
+          parova i postiže najkraće vrijeme.
+        </p>
+      </>,
+    ],
+    [
+      "Kako mjerimo kvalitet detekcije?",
+      <>
+        <h2>Pet skupova po 100 adresa</h2>
+        <p>
+          U svakom skupu imamo tri označene grupe po pet adresa. Za svaku
+          aktivnu adresu gledamo da li ju je metoda prijavila u barem jednom
+          prozoru.
+        </p>
+        <p>
+          Preciznost pokazuje koliko je prijavljenih adresa stvarno označeno.
+          Odziv pokazuje koliko smo označenih adresa pronašli.
+        </p>
+        <h2>F1 = 2TP / (2TP + FP + FN)</h2>
+        <small>
+          TP su tačne prijave, FP lažni alarmi, FN propuštene označene adrese, a
+          TN ispravno izostavljene adrese. Sabiramo brojeve kroz pet skupova.
         </small>
       </>,
     ],
@@ -312,7 +469,7 @@ export default function Study() {
       </>,
     ],
     [
-      "Granice zaključka",
+      "Zaključak i ograničenja",
       <>
         <h2>52 od 75 označenih adresa</h2>
         <p>
@@ -363,7 +520,8 @@ export default function Study() {
       {slides.map(([title, body], i) => (
         <article className={index === i ? "current" : ""} key={i}>
           <small>
-            ETF SARAJEVO　 /　 NASP　　 {i + 1}　 /　 {slides.length}
+            ETF SARAJEVO　 /　 NASP　 /　 ZAVRŠNA ODBRANA　 {i + 1}　 /　{" "}
+            {slides.length}
           </small>
           <h1>{title}</h1>
           {body}
