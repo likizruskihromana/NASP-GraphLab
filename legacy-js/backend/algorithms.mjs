@@ -8,7 +8,6 @@ export function makeTrace(enabled=true, limit=1500){
     if(enabled&&steps.length<limit)steps.push({step:steps.length+1,operation,activeNodes,variables,explanation,activeEdges,removedNodes});
   }, get canEmit(){return enabled&&steps.length<limit}, get capped(){return steps.length>=limit}};
 }
-// Threshold represented exactly as an integer percentage (UI/API limits to 2 decimal places).
 function edgeOK(common,a,b,threshold,minCommon){
   return common>=minCommon&&common*100>=Math.round(threshold*100)*(a+b-common);
 }
@@ -173,7 +172,6 @@ export function greedyPeeling(sets,trace=false,weighted=false){
   }
   return {best,bestSet,scores,vertices:[...adj.keys()],edges:all,steps:t.steps};
 }
-// Deliberately small exhaustive illustration, not the published MSBE algorithm.
 export function similarBicliques(sets,threshold=.5,minLeft=2,minRight=2,trace=false){
   const ids=[...sets.keys()].sort(), t=makeTrace(trace,300),candidates=[];
   if(ids.length>12)return {limited:true,results:[],steps:[],examined:0};

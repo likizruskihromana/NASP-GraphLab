@@ -23,7 +23,7 @@ for event in window:
 return IP sa counts[ip] >= limit
 ```
 
-O(F+n) vrijeme i O(n) dodatna memorija, F je broj normaliziranih događaja, n broj IP adresa. Ne modelira međusobne veze.
+O(F+n log n) vrijeme sa sortiranjem označenih adresa i O(n) dodatna memorija, F je broj normaliziranih događaja, n broj IP adresa. Ne modelira međusobne veze.
 
 ## V1 – Naive Jaccard join
 
@@ -100,12 +100,10 @@ Svaka grana se posmatra najviše konstantan broj puta. O(n+m) jezgro, O(n) dodat
 
 ## Literatura — odabrani izvori za izvještaj
 
-1. *Detecting Stealthy, Distributed SSH Brute-Forcing* (2013), [PDF](https://web.lums.edu.pk/~mobin/publications/2013/SSH_CCS13.pdf) — motivacija.
-2. *CopyCatch: Stopping Group Attacks by Spotting Lockstep Behavior in Social Networks* (2013), [rad](https://ai.meta.com/research/publications/copycatch-stopping-group-attacks-by-spotting-lockstep-behavior-in-social-networks/) — vremenski bipartitni grafovi.
-3. *FRAUDAR: Bounding Graph Fraud in the Face of Camouflage* (2016), [PDF](https://www.cs.cmu.edu/~christos/PUBLICATIONS/kdd16-fraudar.pdf) — greedy peeling.
-4. *An Empirical Evaluation of Set Similarity Join Techniques* (2016), [PDF](https://www.vldb.org/pvldb/vol9/p636-mann.pdf) — evaluacija joinova.
-5. *Efficient Similarity Joins for Near Duplicate Detection* (2008), [DOI](https://doi.org/10.1145/1367497.1367516) — sigurni filteri i prefix/index.
-6. *Identifying Similar-Bicliques in Bipartite Graphs* (2024), [DOI](https://doi.org/10.1007/s00778-023-00834-9) — kohezivne strukture.
-7. *An O(m) Algorithm for Cores Decomposition of Networks* (2003), [arXiv](https://arxiv.org/abs/cs/0310049) — bucket-based decomposition.
-
-Ovo je mapa ranije odabrane literature, ne nova potpuna recenzija radova. Za akademski izvještaj studenti trebaju provjeriti pun tekst, autore, venue, DOI, odjeljke i tačnost tvrdnji. Ne pripisivati vlastite optimizacije originalnim radovima.
+1. M. Javed, V. Paxson. [Detecting Stealthy, Distributed SSH Brute-Forcing](https://doi.org/10.1145/2508859.2516719). CCS 2013. Definicija problema i distribuiranih pokušaja prijavljivanja.
+2. A. Beutel, W. Xu, V. Guruswami, C. Palow, C. Faloutsos. [CopyCatch: Stopping Group Attacks by Spotting Lockstep Behavior in Social Networks](https://doi.org/10.1145/2488388.2488400). WWW 2013. Vremenska bipartitna reprezentacija koordinisanog ponašanja.
+3. B. Hooi, H. A. Song, A. Beutel, N. Shah, K. Shin, C. Faloutsos. [FRAUDAR: Bounding Graph Fraud in the Face of Camouflage](https://doi.org/10.1145/2939672.2939747). KDD 2016. Inspiracija za greedy peeling; demonstracija nije potpuna reprodukcija.
+4. W. Mann, N. Augsten, P. Bouros. [An Empirical Evaluation of Set Similarity Join Techniques](https://doi.org/10.14778/2947618.2947620). PVLDB 9(9), 2016. Metodologija poređenja similarity join pristupa.
+5. C. Xiao, W. Wang, X. Lin, J. X. Yu. [Efficient Similarity Joins for Near Duplicate Detection](https://doi.org/10.1145/1367497.1367516). WWW 2008. Prefix i positional filtering; naša prilagođena egzaktna varijanta.
+6. K. Yao, L. Chang, J. X. Yu. [Identifying Similar-Bicliques in Bipartite Graphs](https://doi.org/10.1007/s00778-023-00834-9). The VLDB Journal 33, 2024. Teorijski kontekst; mala iscrpna ilustracija, ne MSBE.
+7. V. Batagelj, M. Zaveršnik. [An O(m) Algorithm for Cores Decomposition of Networks](https://arxiv.org/abs/cs/0310049). arXiv 2003. Bucket-based core decomposition.

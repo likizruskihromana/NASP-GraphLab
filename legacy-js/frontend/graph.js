@@ -28,7 +28,6 @@ export class GraphView{
     const ring=active.length?active:isolated;
     ring.forEach((n,i)=>{const phi=2*Math.PI*i/ring.length-Math.PI/2;this.positions.set(n.id,{x:450+Math.cos(phi)*Math.min(290,65+ring.length*15),y:245+Math.sin(phi)*Math.min(175,50+ring.length*9)})});
     if(active.length)isolated.forEach((n,i)=>this.positions.set(n.id,{x:100+(i+1)*700/(isolated.length+1),y:480}));
-    // Fixed deterministic layout for a small graph. Positions stay stable across trace steps.
     if(active.length>1&&active.length<=70){
       for(let iter=0;iter<150;iter++){
         const ds=new Map(active.map(n=>[n.id,{x:0,y:0}]));

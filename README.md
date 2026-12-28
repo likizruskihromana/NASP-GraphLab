@@ -3,6 +3,14 @@
 **Otkrivanje koordinisanih pokušaja prijavljivanja pomoću grafova** — NASP, Elektrotehnički fakultet Univerziteta u Sarajevu.
 
 
+## Odbrana i rezultati
+
+Nakon instalacije dvoklik na **GraphLab.cmd** pokreće lokalni server na slobodnom portu i otvara preglednik. Za gašenje pritisnite Ctrl+C u terminalu. Za stalnu adresu i čuvanje postavki između sesija koristite start.ps1.
+
+U meniju **Odbrana i rezultati** prođite šest slajdova. Na trećem promijenite popularnost računa, a na četvrtom trajanje prozora i prag. Dugme za štampu izvozi sve slajdove s odabranim vrijednostima. Prikazana su sačuvana mjerenja, nezavisno od skupa učitanog u laboratoriju.
+
+[Rezultati i ponavljanje eksperimenata](docs/EXPERIMENTS.md) · [Algoritmi i literatura](docs/ALGORITHMS.md) · [Slajdovi za odbranu](presentations/GraphLab.pdf)
+
 ## Repozitorij i prvi start nakon kloniranja
 
 Glavna verzija je ova Python/FastAPI/React aplikacija. U `legacy-js/` je sačuvana prethodna JavaScript verzija (referenca za migraciju); u `presentations/` su dvije NASP prezentacije, a u `docs/` literatura, tehničke bilješke, specifikacija i sažetak napretka.

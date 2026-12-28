@@ -28,6 +28,28 @@ Prezentacijski preset: 36 aktivnih IP, 120 mogućih računa, 900 događaja, tri 
 
 F1 = 2TP/(2TP+FP+FN). Precision/recall kada denominator postoji; N/A ako nije definisan. Grupno podudaranje: greedy jednoznačno uparivanje prema Jaccard sličnosti, ne optimalno globalno maksimalno uparivanje. Aktivni univerzum je odabrani prozor.
 
-## Daljnji eksperimenti za izvještaj
+## Poređenje detekcije i troška konstrukcije
 
-Ponoviti više seedova, odvojiti scenarije za izbor praga i provjeru kvaliteta; promijeniti gustinu i popularnost, trajanje prozora, količinu pozadine i overlap. Porediti BFS/DSU na istom grafu, k-core prije/poslije kao različit kriterij grupisanja. Sačuvati hardver, konfiguraciju, seed i sve sirove rezultate; prijaviti medijane/varijabilnost i ograničenja. Ne izmišljati kvalitet realnog dataseta bez oznaka.
+Iz korijena projekta nakon instalacije pokrenuti sljedeće naredbe. Prva zamjenjuje dva CSV fajla i podatke za prikaz u aplikaciji. Prije pokretanja zaustaviti server, a nakon builda ga ponovo pokrenuti.
+
+```powershell
+.\.venv\Scripts\python.exe study.py
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+### Kvalitet detekcije
+
+U results/detection.csv nalazi se 360 redova. Pet početnih vrijednosti generatora (7, 19, 42, 71, 103) kombinujemo s dvije vjerovatnoće izbora popularnog računa u pozadini (5 % i 60 %) i tri dužine prozora (60, 150, 300 sekundi). Svaki skup ima 100 adresa, 200 mogućih računa, 1.600 događaja tokom 300 sekundi i tri označene grupe po pet adresa. Parametri overlap i background su 0,9 i 0,15.
+
+Brojanje koristi pragove 10, 15 i 20. BFS, 2-core i 3-core koriste Jaccardove pragove 0,2, 0,4 i 0,6 uz najmanje dvije zajedničke mete i tri člana. Unutar svakog fiksnog UTC prozora računamo upozorenja zasebno. Unija označenih adresa iz svih prozora poredi se s oznakama aktivnih adresa u cijelom skupu. Ista adresa se broji jednom po skupu. Za svaki izbor parametara sabiramo TP, FP, FN i TN kroz pet skupova prije računanja metrika. Prazno polje predstavlja nedefinisan omjer.
+
+Uz 300 s, popularnost 5 % i prag sličnosti 0,4 BFS daje TP 52, FP 0, FN 23 i F1 81,9 %. Brojanje s pragom 15 daje TP 38, FP 248, FN 37 i F1 21,1 %. Na istim podacima 2-core zadržava 24 označene adrese. Strožiji kriterij ovdje gubi dio stvarnih članova bez smanjenja broja lažnih alarma.
+
+Generator bira adrese približno ravnomjerno. Oznake zavise od grupe kojoj adresa pripada i kad u kratkom prozoru nema dovoljno zajedničkih meta. Zato ova provjera pogoduje metodama koje koriste račune. Rezultati opisuju zadane scenarije i ne određuju optimalan prag za stvarni sistem. Varijante na istim podacima su uparene, a 360 redova ne predstavlja 360 nezavisnih uzoraka.
+
+### Trošak grafa
+
+U results/construction.csv nalazi se 90 mjerenja za 50, 200 i 500 adresa, po deset događaja po adresi u prosjeku, dva nivoa popularnosti i pet početnih vrijednosti. Sva tri algoritma u svih 30 slučajeva vraćaju iste grane, presjeke i unije uz prag 0,4. Skripta prekida rad pri neslaganju. Kolona samples čuva tri vremena u ms nakon zagrijavanja. Interfejs prikazuje medijanu pet medijana za vrijeme, a za ostale kolone zasebne medijane. PeakBytes je maksimum Python alokacija u odvojenom pozivu. Okruženje je zapisano u frontend/src/study.json.
+
+Na 500 adresa i popularnosti 5 % obrnuti indeks troši 50,61 ms, a prefiksni filter 65,17 ms uprkos manjem broju kandidata. Sortiranje i provjere imaju vlastiti trošak. Pri 60 % obrnuti indeks razmatra 124.274 kandidata, gotovo sve parove, a prefiksni filter 7.837. Medijana gustine raste s 0,0096 % na 0,434 %. Ponovljena mjerenja vremena zavise od računara i opterećenja.
