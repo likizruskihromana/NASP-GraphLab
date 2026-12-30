@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api, defaults, Graph, graphSubset } from "./components.jsx";
-import study from "./study.json";
-import { Bars, Network } from "./Study.jsx";
+
+import { Network } from "./Study.jsx";
 
 function Table({ heads, rows }) {
   return (
@@ -30,20 +30,6 @@ function Table({ heads, rows }) {
 
 const fmt = (value) =>
   value.toLocaleString("de-DE", { maximumFractionDigits: 2 });
-const runs = study.performance.filter((r) => r.pop === 0.05);
-const times = [50, 200, 500].map((n) => {
-  const get = (method) => runs.find((r) => r.method === method && r.n === n);
-  const a = get("naive"),
-    b = get("indexed");
-  return [
-    n,
-    fmt(a.candidates),
-    fmt(b.candidates),
-    fmt(a.median),
-    fmt(b.median),
-    fmt(a.median / b.median) + "×",
-  ];
-});
 const matrix = (
   <Table
     heads={["IP", "u1", "u2", "u3", "u9"]}
@@ -188,242 +174,277 @@ function Example({ bipartite = false, active }) {
   );
 }
 
+function Snippet({ file, first, source }) {
+  const lines = source.split("\n");
+  return (
+    <div className="pyblock">
+      <a
+        href={
+          "https://github.com/likizruskihromana/NASP-GraphLab/blob/9d6e42492438c1cc59e6ed94c1c13f6929f13b9d/backend/" +
+          file +
+          ".py#L" +
+          first +
+          "-L" +
+          (first + lines.length - 1)
+        }
+        target="_blank"
+        rel="noreferrer"
+      >
+        backend/{file}.py　·　GitHub ↗
+      </a>
+      <pre>
+        {lines.map((line, i) => (
+          <div key={i}>
+            <span>{first + i}</span>
+            {line
+              .split(
+                /("[^"]*"|\b(?:for|in|if|not|def|return|while|else|elif)\b|\b\d+\b)/g,
+              )
+              .map((v, j) =>
+                j % 2 ? (
+                  <b
+                    key={j}
+                    style={{ color: v.startsWith('"') ? "#80ebc9" : "#c5abff" }}
+                  >
+                    {v}
+                  </b>
+                ) : (
+                  v
+                ),
+              )}
+          </div>
+        ))}
+      </pre>
+    </div>
+  );
+}
 export default function Phase() {
   const [i, set] = useState(0);
   const slides = [
     [
-      "Od zapisa prijave do sumnjive grupe",
+      "Kako povezujemo IP adrese koje ciljaju iste račune?",
       <div className="study-pair">
         <div>
-          <h2>Četiri IP adrese, devet pokušaja</h2>
+          <h2>GraphLab · Implementacija u Pythonu</h2>
           <p>
-            Tri adrese ciljaju iste račune. Četvrta ostaje po strani. Kako iz
-            zapisa prijave izdvojiti tu grupu uz što manje poređenja?
+            Pratimo devet neuspješnih prijava u pet minuta. Kako prepoznati vezu
+            između A, B i C bez provjere svakog para?
           </p>
         </div>
         <Network simple />
       </div>,
     ],
     [
-      "Kako GraphLab obrađuje prijave?",
+      "Šta radi svaka verzija?",
       <>
         <Table
-          heads={["Dio aplikacije", "Zadatak", "Rezultat"]}
+          heads={["Verzija", "Metoda", "Kako radi"]}
           rows={[
+            ["V1", "Naive Join", "Provjerava sličnost svakog para IP adresa."],
             [
-              "React",
-              "Učitava datoteku i postavke",
-              "Odabrani podaci i pragovi",
+              "V2",
+              "Inverted Index",
+              "Broji zajedničke račune samo za parove koji dijele metu.",
             ],
             [
-              "FastAPI",
-              "Provjerava zahtjev i poziva analizu",
-              "Podaci za algoritme",
+              "V3",
+              "Prefix Filtering",
+              "Koristi dužinu i prefiks skupa da rano odbaci parove.",
             ],
             [
-              "Python",
-              "Gradi graf i pokreće BFS",
-              "Grane i povezane komponente",
+              "V4",
+              "K-Core",
+              "Uklanja čvorove s manje od k preostalih susjeda.",
+            ],
+            [
+              "V5",
+              "Greedy Peeling",
+              "Uklanja najslabije povezane čvorove i pamti najbolji podgraf.",
             ],
           ]}
         />
         <p>
-          React prikazuje rezultat koji dobije od lokalnog servera. Isti Python
-          kod koristimo za demonstraciju i mjerenje vremena.
-        </p>
-      </>,
-    ],
-    [
-      "Od 2.000 redova do 520 zapisa prijave",
-      <>
-        <Bars
-          max={2000}
-          rows={[
-            ["Servisne poruke", 1479, "1.479"],
-            ["Zapisi prijave", 520, "520"],
-            ["Neprepoznat red", 1, "1"],
-          ]}
-        />
-        <p>
-          U uzorku OpenSSH pronašli smo 24 IP adrese i 63 računa. Neki redovi
-          sažimaju više pokušaja pa 520 zapisa predstavlja 527 neuspješnih i
-          jednu uspješnu prijavu.
+          V1–V3 grade isti graf sličnosti. V4 u njemu izdvaja povezanije grupe.
+          V5 radi direktno na bipartitnom grafu adresa i računa.
         </p>
         <small>
-          CSV i OpenSSH svodimo na ista polja za vrijeme, IP adresu, račun,
-          ishod i broj ponavljanja.
+          U ovoj fazi prolazimo kroz kod za V1 i V2. V5 je demonstracijska
+          implementacija.
         </small>
       </>,
     ],
     [
-      "Koji pokušaji pripadaju istom prozoru?",
+      "Kako iz zapisa dobijamo skupove?",
       <>
-        <Table
-          heads={["Vrijeme (UTC)", "Adresa", "Račun", "Prozor"]}
-          rows={[
-            ["10:00:00", "A", "u1", "10:00 – 10:05"],
-            ["10:04:59", "B", "u1", "10:00 – 10:05"],
-            ["10:05:00", "C", "u1", "10:05 – 10:10"],
-          ]}
-        />
-        <p>
-          Početak prozora uključujemo, a njegov kraj pripada narednom prozoru.
-          Zato B i C ovdje ne upoređujemo iako ih dijeli samo sekunda.
-        </p>
+        <div className="codegrid">
+          <Snippet
+            file="data"
+            first={223}
+            source={
+              'def target_sets(events: list[AuthEvent]) -> dict[str, set[str]]:\n    sets: dict[str, set[str]] = defaultdict(set)\n    for e in events:\n        if e["login_status"] == "FAILED":\n            sets[e["ip_address"]].add(e["username"])\n    return dict(sets)'
+            }
+          />
+          <div>
+            <h2>Jedan skup po adresi</h2>
+            <p>
+              Za odabrani prozor uzimamo samo neuspjele prijave. Ako A tri puta
+              pokuša pristupiti računu u1, u skupu ga čuvamo jednom.
+            </p>
+          </div>
+        </div>
         <small>
-          Ilustracija granice prozora. U nastavku svih devet neuspješnih
-          pokušaja iz scenarija „Jedna grupa“ pripada istom prozoru.
+          A i B ciljaju u1, u2 i u3. C cilja u1 i u2. D cilja samo u9.
         </small>
       </>,
     ],
     [
-      "Bipartitni graf povezuje adrese i račune",
-      <Example bipartite active={i === 4} />,
-    ],
-    [
-      "Koliko su slične adrese A i C?",
+      "Kada dodajemo granu?",
       <>
-        <h2>J(A, C) = |A ∩ C| / |A ∪ C| = 2/3 ≈ 0,67</h2>
-        <p>
-          A cilja račune u1, u2 i u3. C cilja u1 i u2. Imaju dvije zajedničke
-          mete i ukupno tri različite mete.
-        </p>
-        <Bars
-          max={1}
-          rows={[
-            ["A i B", 1, "1,00"],
-            ["A i C", 2 / 3, "0,67"],
-            ["A i D", 0, "0,00"],
-          ]}
-        />
-        <p>
-          Granu dodajemo kada je sličnost barem 0,50 i adrese dijele najmanje
-          dva računa.
-        </p>
+        <div className="codegrid">
+          <div>
+            <Snippet
+              file="algorithms"
+              first={46}
+              source={
+                "def jaccard(a, b):\n    if len(a) > len(b):\n        a, b = b, a\n    common = sum(x in b for x in a)\n    union = len(a) + len(b) - common"
+              }
+            />{" "}
+            <Snippet
+              file="algorithms"
+              first={87}
+              source={
+                "union = len(x) + len(y) - c\naccepted = c >= min_common and 100 * c >= p * union"
+              }
+            />
+          </div>
+          <div>
+            <h2>J(A, C) = 2 / 3 ≈ 0,67</h2>
+            <p>
+              A i C dijele dva od ukupno tri računa. Presjek označavamo sa c, a
+              prag od 50 % sa p = 50.
+            </p>
+            <p>
+              Oba uslova prolaze. Imamo dvije zajedničke mete i 100 × 2 ≥ 50 ×
+              3.
+            </p>
+          </div>
+        </div>
       </>,
     ],
     [
-      "V1 provjerava svih šest parova",
+      "V1 provjerava sve parove",
       <>
+        <div className="codegrid">
+          <Snippet
+            file="algorithms"
+            first={118}
+            source={
+              'if method == "naive":\n    for a, b in combinations(ids, 2):\n        counts["candidates"] += 1\n        check(a, b, jaccard(sets[a], sets[b])["common"])'
+            }
+          />
+          <div>
+            <h2>4 × 3 / 2 = 6 parova</h2>
+            <p>
+              Funkcija combinations izdvaja svaki par samo jednom. Za svaki par
+              računamo presjek i pozivamo check.
+            </p>
+          </div>
+        </div>
         <Table
-          heads={["Parovi", "Zajedničke mete", "Sličnost", "Ishod"]}
+          heads={["Parovi", "Zajednički računi", "Odluka"]}
           rows={[
-            ["A–B", "3", "1,00", "Dodaj granu"],
-            ["A–C, B–C", "2", "0,67", "Dodaj obje grane"],
-            ["A–D, B–D, C–D", "0", "0,00", "Odbaci sva tri para"],
+            ["A–B", "u1, u2, u3", "Dodaj granu"],
+            ["A–C, B–C", "u1, u2", "Dodaj obje grane"],
+            ["A–D, B–D, C–D", "Nema ih", "Odbaci sva tri para"],
           ]}
         />
-        <h2>n(n − 1) / 2 parova</h2>
-        <p>
-          Za 500 adresa to je 124.750 provjera. Ako najveći skup ima s računa,
-          poređenje svih parova traje očekivano O(n²s) uz heš skupove.
-        </p>
       </>,
     ],
     [
-      "V2 kreće od zajedničkih računa",
+      "V2 kreće od računa umjesto od parova",
       <>
-        <Table
-          heads={[
-            "Račun",
-            "Adrese koje ga ciljaju",
-            "Parovi kojima povećavamo brojač",
-          ]}
-          rows={[
-            ["u1", "A, B, C", "A–B, A–C, B–C"],
-            ["u2", "A, B, C", "A–B, A–C, B–C"],
-            ["u3", "A, B", "A–B"],
-            ["u9", "D", "Nema parova"],
-          ]}
-        />
-        <p>
-          Obrnuti indeks za svaki račun čuva listu adresa. Brojači daju veličinu
-          presjeka pa uniju računamo kao |A| + |B| − |A ∩ B|.
-        </p>
-        <h2>Tri kandidata umjesto šest, iste tri grane</h2>
-      </>,
-    ],
-    [
-      "BFS izdvaja jednu grupu od tri adrese",
-      <>
-        <Table
-          heads={["Korak", "Red nakon obrade", "Otkrivene adrese"]}
-          rows={[
-            ["Kreni od A", "A", "A"],
-            ["Obradi A", "B, C", "A, B, C"],
-            ["Obradi B", "C", "A, B, C"],
-            ["Obradi C", "Prazan", "A, B, C"],
-          ]}
-        />
-        <p>
-          D je zasebna komponenta. Uz najmanje tri člana prijavljujemo samo
-          grupu A, B i C.
-        </p>
+        <div className="codegrid">
+          <div>
+            <Snippet
+              file="algorithms"
+              first={123}
+              source={
+                "posting = defaultdict(list)\noverlap = Counter()\nfor a in ids:\n    for user in sorted(sets[a]):\n        posting[user].append(a)"
+              }
+            />{" "}
+            <Snippet
+              file="algorithms"
+              first={135}
+              source={
+                "for a, b in combinations(ips, 2):\n    key = (a, b)\n    overlap[key] += 1"
+              }
+            />
+          </div>
+          <div>
+            <h2>Ko je ciljao u1?</h2>
+            <p>
+              Lista za u1 sadrži A, B i C. Povećavamo brojače za A–B, A–C i B–C.
+            </p>
+            <p>
+              Za u2 ponavljamo ista tri povećanja. Za u3 dodajemo još jedno za
+              A–B. D je jedina adresa na listi za u9.
+            </p>
+          </div>
+        </div>
         <small>
-          BFS obilazi čvorove i grane u O(V + E). Članove komponente može
-          povezivati put, čak i kada nisu svi direktno povezani.
+          Sedam povećanja brojača daje tri različita para. A–B ima tri
+          zajedničke mete, A–C i B–C po dvije.
         </small>
       </>,
     ],
     [
-      "V1 i V2 daju iste grane uz različit trošak",
+      "Kako BFS pronalazi grupu?",
       <>
-        <Table
-          heads={[
-            "IP adrese",
-            "Parovi V1",
-            "Kandidati V2",
-            "V1 (ms)",
-            "V2 (ms)",
-            "Ubrzanje",
-          ]}
-          rows={times}
-        />
-        <p>
-          Za 500 adresa V2 je oko 3,8 puta brži. Vrh Python alokacija raste s
-          približno 10 KiB na 6,36 MiB jer indeks čuva liste i brojače parova.
-        </p>
-        <small>
-          Preliminarno mjerenje na sintetičkim podacima iz
-          results/construction.csv. Za svaku veličinu koristimo pet skupova i po
-          tri ponavljanja. Prikazujemo medijanu medijana. Prozor traje 300 s,
-          popularnost je 5 %, a prag sličnosti 0,40.
-        </small>
+        <div className="codegrid">
+          <Snippet
+            file="algorithms"
+            first={255}
+            source={
+              "seen.add(root)\nq = deque([root])\ncomponent = []\nwhile q:\n    v = q.popleft()\n    component.append(v)\n    for u in sorted(adj[v]) if t.active else adj[v]:\n        if u not in seen:\n            seen.add(u)\n            q.append(u)"
+            }
+          />
+          <div>
+            <h2>Red za obilazak</h2>
+            <p>
+              Krećemo od A. Nakon obrade A u redu su B i C. Čim dodamo C u red,
+              označimo ga kao posjećenog pa ga B neće ponovo dodati.
+            </p>
+            <p>D ostaje sam. Za prijavu grupe tražimo barem tri adrese.</p>
+          </div>
+        </div>
       </>,
     ],
-    ["Demonstracija na četiri IP adrese", <Example active={i === 10} />],
     [
-      "Šta ćemo pokazati na završnoj odbrani?",
+      "Šta se promijeni kad pređemo s V1 na V2?",
       <>
-        <h2>Možemo li dodatno smanjiti broj poređenja?</h2>
-        <p>
-          Uporedit ćemo V1 i V2 s prefiksnim i pozicijskim filtriranjem te
-          pokazati šta se dešava kada mnogo adresa cilja isti račun.
-        </p>
-        <h2>Koje grupe vrijedi prijaviti?</h2>
-        <p>
-          Uporedit ćemo BFS i Union-Find, zatim pokazati kako k-core mijenja
-          sastav grupa. Na označenim podacima uporedit ćemo preciznost, odziv i
-          F1 s običnim brojanjem pokušaja.
-        </p>
-        <small>
-          Na stvarnom OpenSSH uzorku možemo istražiti sličnost. Bez oznaka
-          napada ne možemo potvrditi koordinaciju.
-        </small>
+        <Table
+          heads={["Metoda", "Kandidati", "Grane", "Grupa pri pragu 0,50"]}
+          rows={[
+            ["V1 · Svi parovi", "6", "3", "A, B, C"],
+            ["V2 · Obrnuti indeks", "3", "3", "A, B, C"],
+          ]}
+        />
+        <Example active={i === 7} />
       </>,
     ],
   ];
   useEffect(() => {
     function move(e) {
       if (e.target.closest("select,input,textarea")) return;
-      if (e.key === "ArrowRight") set((k) => Math.min(k + 1, 11));
+      if (e.key === "ArrowRight")
+        set((k) => Math.min(k + 1, slides.length - 1));
       if (e.key === "ArrowLeft") set((k) => Math.max(k - 1, 0));
     }
     window.addEventListener("keydown", move);
     return () => window.removeEventListener("keydown", move);
   }, []);
   return (
-    <div className="study phase">
+    <div className="study phase implementation">
       <div className="study-nav">
         <button disabled={i === 0} onClick={() => set(i - 1)}>
           ← Nazad
@@ -443,14 +464,15 @@ export default function Phase() {
           className="primary"
           onClick={() => set((i + 1) % slides.length)}
         >
-          {i === 11 ? "Na početak" : "Dalje →"}
+          {i === slides.length - 1 ? "Na početak" : "Dalje →"}
         </button>
         <button onClick={() => window.print()}>Štampaj / PDF</button>
       </div>
       {slides.map(([title, body], n) => (
         <article key={n} className={i === n ? "current" : ""}>
           <small>
-            ETF SARAJEVO　 /　 NASP　 /　 DRUGA FAZA　　 {n + 1} / 12
+            ETF SARAJEVO　 /　 NASP　 /　 DRUGA FAZA　　 {n + 1} /{" "}
+            {slides.length}
           </small>
           <h1>{title}</h1>
           {body}

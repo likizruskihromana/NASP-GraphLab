@@ -9,7 +9,7 @@ Raspakuj ZIP i dvoklikni **GraphLab.exe**. Aplikacija se otvara u pregledniku na
 
 <details><summary>SHA-256 paketa za provjeru preuzimanja</summary>
 
-`1bbe141c123638d4f80d660638b8ba02b1e526d13070187e6f9dc6693b173ba7`
+`e7c2b982c60d09bd99526a2ed3b0a2224e91051946c9d6d7fae7cd894d6f36ef`
 
 </details>
 
@@ -22,7 +22,7 @@ Raspakuj ZIP i dvoklikni **GraphLab.exe**. Aplikacija se otvara u pregledniku na
 
 ## Druga faza
 
-Pokrenite **GraphLab.exe** iz paketa ili **GraphLab.cmd** nakon instalacije iz izvornog koda i odaberite **Druga faza**. Na 11. slajdu promijenite metodu i prag za izolovani primjer sa četiri adrese. Aktivni skup u laboratoriji ostaje nepromijenjen.
+Pokrenite **GraphLab.exe** iz paketa ili **GraphLab.cmd** nakon instalacije iz izvornog koda i odaberite **Druga faza**. Na drugom slajdu je pregled verzija V1–V5. Na osmom slajdu promijenite metodu i prag za izolovani primjer sa četiri adrese. Aktivni skup u laboratoriji ostaje nepromijenjen.
 
 [Prezentacija u PDF-u](presentations/Druga-faza.pdf) · [Bilješke za izlaganje](docs/DRUGA-FAZA.md)
 

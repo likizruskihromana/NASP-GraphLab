@@ -347,3 +347,66 @@
     bottom: 11px;
   }
 }
+.implementation .codegrid {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  align-items: center;
+  gap: 30px;
+  margin: 18px 0;
+}
+.implementation .codegrid > * {
+  min-width: 0;
+}
+.implementation .pyblock {
+  padding: 17px 18px;
+  background: #050d1c;
+  border: 1px solid #2a4566;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.implementation .pyblock a {
+  font:
+    15px Consolas,
+    monospace;
+  color: #7cdecc;
+}
+.implementation .pyblock pre {
+  font:
+    clamp(12px, 1.18vw, 19px)/1.65 Consolas,
+    monospace;
+  color: #e7eefc;
+  white-space: pre;
+  overflow: auto;
+  margin: 13px 0 0;
+}
+.implementation .pyblock pre span {
+  display: inline-block;
+  width: 3em;
+  color: #8097ba;
+  user-select: none;
+}
+.implementation table td {
+  white-space: normal;
+}
+@media screen and (max-width: 1170px) {
+  .implementation .codegrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .implementation .pyblock pre {
+    font-size: 18px;
+  }
+  .implementation article:last-child .study-pair {
+    gap: 3%;
+  }
+  .implementation article:last-child p {
+    font-size: 18px;
+  }
+  .implementation article:last-child table td {
+    padding: 9px;
+  }
+  .implementation article:last-child .study-table {
+    margin: 8px 0;
+  }
+}
